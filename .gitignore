@@ -9,3 +9,7 @@ Logs/*
 
 
 DEBUG.json
+
+# Mostly for only quirky Adellian setups before Adellian has their whole eco-system properly configured
+TSN_Abstracter_STABLE/
+TSN_Abstracter_LEGACY/
