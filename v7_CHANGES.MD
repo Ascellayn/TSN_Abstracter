@@ -71,6 +71,7 @@
 	- `CSV` support. (TBD)
 	- `DIRECTORY` is now far more accurate as TSNA now sets it to the location of `App.tsna` if it can be found, it also uses `ArgV[0]` instead of `__file__` to get where the TSNA Project is.
 	- Improved the reliability of `File.Path.create()`
+	- The `File.Path.create()` and `File.Path.require()` no longer run `PATH` through `Path.folder()` due to the ridiculous amount of bugs this caused.
 	- Optimized `File.Path.folder()` by using the modern ancient technology of learning that `os.dirname()` exists.
 	- The `Append` argument no longer exists for `File.write()`, it instead was sent to be on its own function to reduce unnecessary operations on a barely used feature. This also helps improve code readability by not having confusing `write()` calls everywhere that in the end appends data.
 	- Improved the `Folder_*` types by adding `Folder_Name`, `File_Name` TypeAliases to improve readability.

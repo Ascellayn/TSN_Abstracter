@@ -179,14 +179,13 @@ class Path:
 			>>> File.Path.create("super secret folder/dont look big silly/ok fine there it is/theres nothing here are you happy");
 			True
 		"""
-		PATH_FOLDER: str = Path.folder(PATH);
-		if (PATH_FOLDER == ""): return True; # Unfucking "User" error
+		if (PATH == ""): return True; # Unfucking "User" error
 
 		try:
-			pathlib.Path(PATH_FOLDER).mkdir(exist_ok=True);
+			pathlib.Path(PATH).mkdir(exist_ok=True);
 			return True;
 		except Exception as Error:
-			Log.error(f"Create Folder Structure: \"{PATH_FOLDER}\"\n{String.ASCII.Shortcut.BSOD}{Error}");
+			Log.error(f"Create Folder Structure: \"{PATH}\"\n{String.ASCII.Shortcut.BSOD}{Error}");
 			return False;
 
 
@@ -207,10 +206,8 @@ class Path:
 			>>> File.Path.require("i didnt exist before/hehehe");
 			False
 		"""
-		PATH_FOLDER: str = Path.folder(PATH);
-		if (exists(PATH_FOLDER) or PATH_FOLDER == ""):
-			return True;
-		Path.create(PATH_FOLDER); # This doesn't handle exceptions properly when wrapped in this function... Needs fixing
+		if (exists(PATH) or PATH == ""): return True;
+		Path.create(PATH); # This doesn't handle exceptions properly when wrapped in this function... Needs fixing
 		return False;
 
 
