@@ -182,7 +182,9 @@ class Path:
 		PATH_FOLDER: str = Path.folder(PATH);
 		if (PATH_FOLDER == ""): return True; # Unfucking "User" error
 
-		try: os.makedirs(PATH_FOLDER); return True;
+		try:
+			pathlib.Path(PATH_FOLDER).mkdir(exist_ok=True);
+			return True;
 		except Exception as Error:
 			Log.error(f"Create Folder Structure: \"{PATH_FOLDER}\"\n{String.ASCII.Shortcut.BSOD}{Error}");
 			return False;
@@ -339,7 +341,11 @@ def readJSON(PATH: str, COMPRESSED: bool = False) -> dict[str, Any]:
 
 
 
-def writeJSON(PATH: str, Data: Mapping[str, Any] | list[Any], COMPRESSED: bool = False) -> bool:
+def writeJSON(
+		PATH: str, Data: Mapping[str, Any] | list[Any], COMPRESSED: bool = False,
+			*,
+		INDENT: int = 2
+	) -> bool:
 	""" ***Implemented in __TSNA `v7.0.0`__***  
 
 	`write()` Wrapper for writing JSON Files.  
@@ -359,7 +365,7 @@ def writeJSON(PATH: str, Data: Mapping[str, Any] | list[Any], COMPRESSED: bool =
 	"""
 	try:
 		Path.require(PATH);
-		return write(PATH, json.dumps(Data, indent=2 if (not COMPRESSED) else 0), COMPRESSED);
+		return write(PATH, json.dumps(Data, indent=INDENT if (not COMPRESSED) else 0), COMPRESSED);
 	except Exception as Error:
 		Log.error(f"Error Writing JSON {PATH}.\n\tDATA: {Data}\n\tEXCEPTION:{Error}");
 	return False;
