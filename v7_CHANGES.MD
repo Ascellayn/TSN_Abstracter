@@ -70,12 +70,13 @@
 - ### `File` Changes
 	- `CSV` support. (TBD)
 	- `DIRECTORY` is now far more accurate as TSNA now sets it to the location of `App.tsna` if it can be found, it also uses `ArgV[0]` instead of `__file__` to get where the TSNA Project is.
+	- Improved the reliability of `File.Path.create()`
 	- Optimized `File.Path.folder()` by using the modern ancient technology of learning that `os.dirname()` exists.
 	- The `Append` argument no longer exists for `File.write()`, it instead was sent to be on its own function to reduce unnecessary operations on a barely used feature. This also helps improve code readability by not having confusing `write()` calls everywhere that in the end appends data.
 	- Improved the `Folder_*` types by adding `Folder_Name`, `File_Name` TypeAliases to improve readability.
 	- Deleted `Folder_Tree` and modified `Folder_Matrix` to make better sense.
 		- Reworked `File.tree()` as a consequence, the code is also SIGNIFICANTLY more readable.
-	- Rewrote `read()` `write()` functions to be faster (TBD)
+	- `read()` and `write()` now have Binary support, they also have been slightly optimized.
 	- Added `[read/write/append]Bytes()` functions.
 	- Renamed Constant `Main_Directory` → `DIRECTORY`
 	- Renamed function `File.Exists()` → `File.exists()`
@@ -219,6 +220,7 @@
 
 
 - ### `TUI` Changes
+	- Certain TUI functions no longer need a `TUI.init()` call and they automatically run `TUI.revert()`
 	- Optimized slightly `TUI.Draw.Base()` by avoid unnecessary variable
 	- Exploded `TUI.eType` and made each constant available under `TUI.[TYPE]`.  
 	The constant's names have also been renamed and are now:
