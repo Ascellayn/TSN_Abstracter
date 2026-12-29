@@ -9,7 +9,7 @@ True
 """
 from . import Log, String;
 import pathlib, os, lzma, json, sys;
-from typing import Any, Mapping, TypeAlias;
+from typing import Any, Literal, Mapping, TypeAlias, overload;
 
 
 
@@ -240,17 +240,39 @@ class Path:
 
 
 
-def read(PATH: str, COMPRESSED: bool = False) -> str | None:
+@overload
+def read(
+		PATH: str,  COMPRESSED: bool = False,
+			*,
+		BINARY: Literal[True]
+	) -> bytes | None: ...;
+
+
+@overload
+def read(
+		PATH: str,  COMPRESSED: bool = False,
+			*,
+		BINARY: Literal[False] = False
+	) -> str | None: ...;
+
+
+def read(
+		PATH: str, COMPRESSED: bool = False,
+			*,
+		BINARY: bool = False
+	) -> str | bytes | None:
 	""" ***Implemented in __TSNA `v7.0.0`__***  
 
 	Read the contents of a file, supports LZMA COMPRESSED files.
 
 	Arguments:
-		Path (str): String representing the Path to a file.
+		PATH (str): String representing the Path to a file.
 		COMPRESSED (bool = False): Specify the use of LZMA Compression.
 
+		BINARY (bool): Whenever we should open the file in binary mode.
+
 	Returns:
-		str/None: If the file or a folder exists according to "Path", returns its data, otherwise None.
+		str/bytes/None: If the file or a folder exists according to "Path", returns its data, otherwise None.
 
 	Examples:
 		>>> File.read("Mika.ctxt", True);
@@ -260,29 +282,36 @@ def read(PATH: str, COMPRESSED: bool = False) -> str | None:
 		Log.debugTSN(f"Reading {PATH} - Compression: {COMPRESSED}...");
 		try:
 			if (COMPRESSED):
-				with lzma.open(PATH, "rt") as FILE: data = FILE.read();
+				with lzma.open(PATH, "rb" if (BINARY) else "rt") as FILE: data = FILE.read();
 			else:
-				with open(PATH, "r", encoding="UTF8") as FILE: data = FILE.read(); # pyright: ignore[reportConstantRedefinition] // you are fucking stupid pyright
+				with open(PATH, "rb" if (BINARY) else "r", encoding="UTF8") as FILE: data = FILE.read(); # pyright: ignore[reportConstantRedefinition] // you are fucking stupid pyright
 
 			Log.ok(f"{len(data)} characters\n{String.ASCII.Text.Dim}{data}"); return data;
 
 		except Exception as Except:
-			if (not Log.gable(10)): Log.error(f"Reading {Path} - Compression {COMPRESSED}\n{String.ASCII.Shortcut.BSOD}{Except}");
+			if (not Log.gable(10)): Log.error(f"Reading {PATH} - Compression {COMPRESSED}\n{String.ASCII.Shortcut.BSOD}{Except}");
 			else: Log.exception(Except);
 
 	return None;
 
 
 
-def write(PATH: str, DATA: str, COMPRESSED: bool = False, APPEND: bool = False) -> bool:
+def write(
+		PATH: str, DATA: str | bytes, COMPRESSED: bool = False,
+			*,
+		APPEND: bool = False
+	) -> bool:
 	""" ***Implemented in __TSNA `v7.0.0`__***  
 
-	Write the contents of a string to a file, supports LZMA COMPRESSED files.
+	Write the contents of a string to a file, supports LZMA COMPRESSED files.  
+	Automatically switches to writing bytes if `DATA`'s type is `bytes`
 	
 	Arguments:
-		Path (str): String representing the Path to a file.
-		Data (str): Whichever data we wish to write to the file.
+		PATH (str): String representing the Path to a file.
+		DATA (str | bytes): Whichever data we wish to write to the file.
 		COMPRESSED (bool = False): Specify the use of LZMA Compression.
+
+		APPEND (bool = False): Whenever we should append to the end of the file the new data.
 
 	Returns:
 		bool: Represents whenever the write was successful.
@@ -291,19 +320,27 @@ def write(PATH: str, DATA: str, COMPRESSED: bool = False, APPEND: bool = False) 
 		>>> File.write("README.MD", "haha made you look");
 		True
 	"""
-	mode: str = "a" if (APPEND) else "w";
+	MODE: str = \
+	"a" if (APPEND) else "w"\
+		+\
+	"b" if (type(DATA) == bytes) else \
+		"t" if (COMPRESSED) else "";
 
 	if (exists(Path.folder(PATH))):
-		Log.debugTSN(f"Writing {PATH} - Compression: {COMPRESSED} - Mode: {mode} - Data:\n{String.ASCII.Text.Dim}{DATA}{String.ASCII.Text.Dim_OFF}\n({len(DATA)} characters)...");
+		Log.debugTSN(f"[{MODE}] {PATH} - Compression: {COMPRESSED} - Data: {len(DATA)} bytes");
 		try:
 			if (COMPRESSED):
-				with lzma.open(PATH, mode) as FILE: FILE.write(DATA.encode("utf-8"));
+				with lzma.open(PATH, MODE) as FILE:
+					if (isinstance(DATA, str)): FILE.write(DATA.encode()); # type: ignore
+					else: FILE.write(DATA); # type: ignore
+					# shush ya dumbnut
+
 			else:
-				with open(PATH, mode, encoding="UTF-8") as FILE: FILE.write(DATA); # pyright: ignore[reportConstantRedefinition] // you are fucking stupid pyright
+				with open(PATH, MODE, encoding="UTF-8" if (isinstance(DATA, str)) else None) as FILE: FILE.write(DATA); # pyright: ignore[reportConstantRedefinition] // you are fucking stupid pyright
 
 			Log.ok(); return True;
 		except Exception as Except:
-			if (not Log.gable(10)): Log.error(f"{'Writing' if (mode == "w") else 'Appending'} {PATH} - Compression: {COMPRESSED} - Data: {len(DATA)} Characters\n{String.ASCII.Shortcut.BSOD}{Except}");
+			if (not Log.gable(10)): Log.error(f"[{MODE}] {PATH} - Compression: {COMPRESSED} - Data: {len(DATA)} bytes\n{String.ASCII.Shortcut.BSOD}{Except}");
 			else: Log.exception(Except);
 	return False;
 
