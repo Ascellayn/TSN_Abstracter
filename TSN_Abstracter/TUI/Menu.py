@@ -186,8 +186,14 @@ def menu(Entries: Entries, Keybinds: Keybinds = [], Index: int = 0, Visual_Only:
 
 
 		if (Visual_Only): return;
+
+	
 		# Input Logic
-		Key: int = Input.Get();
+		try: Key: int = Input.Get();
+		except KeyboardInterrupt:
+			if (Config.System.TUI_Enabled): revert();
+			return None;
+
 		match (Key):
 			case curses.KEY_DOWN:
 				Index += 1;

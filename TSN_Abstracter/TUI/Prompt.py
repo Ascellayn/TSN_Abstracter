@@ -106,7 +106,14 @@ def prompt(Title: str, Description: str, Entry: Entry = Entry(12, ARGS=["OK"]), 
 
 
 		Window.addstr(LRY - 1, LRX - 1 - len(Values), Values); # Selection
-		Key: int = Input.Get();
+
+
+		try: Key: int = Input.Get();
+		except KeyboardInterrupt:
+			if (Config.System.TUI_Enabled): revert();
+			return None;
+
+
 		match (Key):
 			case curses.KEY_LEFT:
 				if (Index == 0): Index = len(Entry.Args) - 1; # pyright: ignore[reportPossiblyUnboundVariable] // Literally impossible to be unbound at this point
