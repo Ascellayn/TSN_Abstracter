@@ -236,6 +236,8 @@
 		- `TEXT_SELECTABLE`
 	- Entries and Keybinds' `FUNCTION` argument now has the correct typing and accepts any function.
 	- Internal `__NULL` function now accepts any amount of arguments to prevent an exception when mistakenly running a `FUNCTION` Entry with no overwritten function, with arguments.
+	- Stop crashing in the TTY upon init due to lack of extended color support.
+	- Gracefully exit TUI Mode whenever the user does `CTRL+C` instead of violently crashing everything and leaving a buggy terminal.
 	- Renamed attribute `TUI.Entry.Description()` → `TUI.Entry.Desc()`
 	- Renamed attribute `TUI.Entry.Indentation()` → `TUI.Entry.Indent()`
 	- Renamed attribute `TUI.Entry.Unavailable()` → `TUI.Entry.Disabled()`

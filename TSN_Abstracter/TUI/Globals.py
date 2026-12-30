@@ -41,16 +41,17 @@ def init() -> None:
 	curses.start_color();
 	curses.use_default_colors();
 
-	# A quick and dirty way to initialize every single SNC Color for curses
-	_Colors: list[str] = ["Black", "Grey", "White", "Red", "Orange", "Yellow", "Green", "Cyan", "Blue", "Purple", "Pink"];
-	_Schemes: list[str] = ["Abyss", "Night", "Moon", "Sky", "Day", "Sun"];
-	for si, scheme in enumerate(_Schemes):
-		for ci, color in enumerate(_Colors):
-			Number: int = (si * 20) + ci;
-			curses.init_color(Number, *[round(x*(1000/255)) for x in eval(f"TSNDL.Color.{scheme}.{color}")]);
-			curses.init_pair(Number, Number, -1);
-
 	Config.System.TUI_Enabled = True;
+
+	# A quick and dirty way to initialize every single SNC Color for curses
+	if (curses.COLORS - 1) >= 70:
+		COLORS: list[str] = ["Black", "Grey", "White", "Red", "Orange", "Yellow", "Green", "Cyan", "Blue", "Purple", "Pink"];
+		SCHEMES: list[str] = ["Abyss", "Night", "Moon", "Sky", "Day", "Sun"];
+		for si, scheme in enumerate(SCHEMES):
+			for ci, color in enumerate(COLORS):
+				Number: int = (si * 10) + ci;
+				curses.init_color(Number, *[round(x*(1000/255)) for x in eval(f"TSNDL.Color.{scheme}.{color}")]);
+				curses.init_pair(Number, Number, -1);
 
 
 
