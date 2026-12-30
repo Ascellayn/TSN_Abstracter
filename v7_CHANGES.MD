@@ -29,6 +29,7 @@
 - ### `TSNA` Changes
 	- `TSN_Abstracter.*` is now `TSNA.*`
 	- Added `NotRequired` to global imports
+	- Added `overload` to global imports
 	- `TSNA.require()` no longer by default closes the program immediately if the TSNA version is incompatible, instead it warns the user that the program is incompatible and that the program may be broken but they may proceed.
 	- Moved `TSNA.App_Info()` to `App.info()`
 	- Moved `TSNA.App_Version()` to `App.version()`

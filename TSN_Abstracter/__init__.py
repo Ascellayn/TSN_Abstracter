@@ -80,7 +80,7 @@ from . import String;
 from . import Time;
 
 
-from typing import Any, Literal, Optional, NotRequired, TypedDict, assert_type, cast;
+from typing import Any, Literal, Optional, NotRequired, TypedDict, assert_type, cast, overload;
 from collections.abc import Callable;
 
 
@@ -193,5 +193,5 @@ __all__ = [
 	"TSNA",
 	"Any", "Literal", "Optional", "NotRequired", "TypedDict", "Callable",
 	"unix_t",
-	"assert_type", "cast"
+	"assert_type", "cast", "overload"
 ];
