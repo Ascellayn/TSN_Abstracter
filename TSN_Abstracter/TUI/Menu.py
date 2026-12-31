@@ -189,7 +189,7 @@ def menu(Entries: Entries, Keybinds: Keybinds = [], Index: int = 0, Visual_Only:
 
 	
 		# Input Logic
-		try: Key: int = Input.Get();
+		try: Key: int = Input.get();
 		except KeyboardInterrupt:
 			if (Config.System.TUI_Enabled): revert();
 			return None;

@@ -108,7 +108,7 @@ def prompt(Title: str, Description: str, Entry: Entry = Entry(12, ARGS=["OK"]), 
 		Window.addstr(LRY - 1, LRX - 1 - len(Values), Values); # Selection
 
 
-		try: Key: int = Input.Get();
+		try: Key: int = Input.get();
 		except KeyboardInterrupt:
 			if (Config.System.TUI_Enabled): revert();
 			return None;

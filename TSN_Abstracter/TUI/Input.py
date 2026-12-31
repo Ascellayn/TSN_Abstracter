@@ -29,7 +29,7 @@ Key_Held: int = -1;
 
 
 
-def Get(HZ: int = 1000) -> int:
+def get(HZ: int = 1000) -> int:
 	""" ***Implemented in __TSNA `v7.0.0`__***  
 
 	Blocking Input Catcher
@@ -45,7 +45,7 @@ def Get(HZ: int = 1000) -> int:
 
 
 
-def Text(Value: str = "", Allowed: str = r".", Limitation: tuple[int, int, int] | None = None) -> str:
+def text(Value: str = "", Allowed: str = r".", Limitation: tuple[int, int, int] | None = None) -> str:
 	""" ***Implemented in __TSNA `v7.0.0`__***  
 
 	allowed represents regex, if regex fails then character is not inputted, value is default 
@@ -81,7 +81,7 @@ def Text(Value: str = "", Allowed: str = r".", Limitation: tuple[int, int, int] 
 
 		Draw.frame(False);
 		Window.move(y, min(x + cursor, x_max));
-		Key = Get();
+		Key = get();
 		match (Key): # We use ints here because the predefined numbers by curses don't work for some reason.
 			case 10: return Value; # Enter
 			case 27: curses.flash(); return initial; # ESC
@@ -120,6 +120,6 @@ def Text(Value: str = "", Allowed: str = r".", Limitation: tuple[int, int, int] 
 
 
 __all__: list[str] = [
-	"Get",
-	"Text"
+	"get",
+	"text"
 ];
