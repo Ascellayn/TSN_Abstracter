@@ -166,6 +166,9 @@
 
 
 - ### `String` Changes
+	- `String.lengthSplit()` was entirely rewritten, now ludicrously much faster.
+		- Renamed argument `MAX_LENGTH` → `LENGTH_MAX`
+		- Added new `LENGTH_FORCE` argument, boolean `False` by default, which forces to split in a way to be able to fit all `LENGTH_MAX` characters in a singular line.
 	- `String.trailingZero()` now properly accepts `float` values.
 	- Renamed function `String.ify_Array()` → `String.ifyArray()`
 	- Renamed function `String.Bulk_Replace()` → `String.bulkReplace()`

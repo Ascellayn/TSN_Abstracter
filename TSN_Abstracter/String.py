@@ -80,38 +80,43 @@ def ifyArray(ARRAY: list[Any] | tuple[Any, ...]) -> list[str]:
 
 
 
-def lengthSplit(Text: str, MAX_LENGTH: int) -> list[str]:
+def lengthSplit(
+		Text: str, LENGTH_MAX: int,
+			*,
+		LENGTH_FORCE: bool = False
+	) -> list[str]:
 	""" ***Implemented in __TSNA `v7.0.0`__***  
 
 	Splits a string after a new line (unless there are no line breaks, in that case it will stop after a space, otherwise raw cuts through words if neither lines breaks nor spaces are present) into an array according to Max_Length.
 
 	Arguments:
 		Text (str): The string we want to split.
-		MAX_LENGTH (int): The maximum size of each string element.
+		LENGTH_FORCE (int): The maximum size of each string element.
+
+
 
 	Returns:
 		list[str]: A list containing the split text, each of around `MAX_LENGTH` in size.
 	"""
-	def splitRaw() -> None: String_List.append(Text[:MAX_LENGTH]);
-
-	def splitLine(PString: str) -> int:
-		end: int = len(PString) - PString.index("\n");
-		String_List.append(Text[:end]);
-		return end;
-
-	def splitSpace(PString: str) -> int:
-		end: int = len(PString) - PString.index(" ");
-		String_List.append(Text[:end]);
-		return end;
-
-
 	String_List: list[str] = [];
+	buffered: int = 0; start: int;
 	while (Text != ""):
-		string_current: str = Text[:MAX_LENGTH][::-1];
-		if (len(string_current) != len(Text)):
-			if ("\n" in string_current): Text = Text[splitLine(string_current):]; continue;
-			if (" " in string_current): Text = Text[splitSpace(string_current):]; continue;
-		splitRaw(); Text = Text[MAX_LENGTH:];
+		text: str = Text[:LENGTH_MAX - buffered][::-1];
+		start = (len(text) - text.index("\n")) \
+					if ("\n" in text) else\
+				(len(text) - text.index(" ")) \
+					if (" " in text) else LENGTH_MAX;
+
+		if (LENGTH_FORCE):
+			if (start == LENGTH_MAX):
+				start = LENGTH_MAX - buffered;
+				buffered = 0;
+			else:
+				buffered += start;
+
+		String_List.append(Text[:start]);
+		Text = Text[start:];
+
 
 	return String_List;
 
