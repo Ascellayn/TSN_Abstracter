@@ -102,7 +102,7 @@ def prompt(Title: str, Description: str, Entry: Entry = Entry(12, ARGS=["OK"]), 
 
 
 		if (Entry.Type == T.INPUT):
-			return Input.Text(cast(str, Entry.Value), cast(str, Entry.Args[0]), Limitation=(ULX + 2, LRX - 1, LRY - 1));
+			return Input.text(cast(str, Entry.Value), cast(str, Entry.Args[0]), Limitation=(ULX + 2, LRX - 1, LRY - 1));
 
 
 		Window.addstr(LRY - 1, LRX - 1 - len(Values), Values); # Selection

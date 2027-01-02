@@ -335,7 +335,7 @@ Are you sure you want to reset \"{Entries[Index].ID}\" to its initial value?\n\n
 
 
 					case T.INPUT:
-						Entries[Index].Value = Input.Text(cast(str, Entries[Index].Value), *Entries[Index].Args); continue;
+						Entries[Index].Value = Input.text(cast(str, Entries[Index].Value), *Entries[Index].Args); continue;
 
 
 					case T.CHOICE: # Array Input
