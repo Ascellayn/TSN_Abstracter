@@ -35,7 +35,7 @@ def init() -> None:
 	Window.erase();
 	Window.refresh();
 	Window.keypad(True);
-	Window.nodelay(True);
+	#Window.nodelay(True); # See TUI.Input.get();
 	curses.noecho();
 	curses.cbreak();
 	curses.start_color();

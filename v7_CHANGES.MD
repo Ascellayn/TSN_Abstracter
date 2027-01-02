@@ -225,6 +225,8 @@
 
 
 - ### `TUI` Changes
+	- Made `TUI.Input.get()` ACTUALLY blocking by fixing `TUI.init()` (improves performance drastically as it doesn't hammer the CPU anymore as it looks for an input every 1ms)
+	- Removed `TUI.Input.Key_Held` global variable as a consequence.
 	- Certain TUI functions no longer need a `TUI.init()` call and they automatically run `TUI.revert()`
 	- Optimized slightly `TUI.Draw.Base()` by avoid unnecessary variable
 	- Exploded `TUI.eType` and made each constant available under `TUI.[TYPE]`.  

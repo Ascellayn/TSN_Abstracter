@@ -20,7 +20,7 @@ import time;
 
 
 
-Key_Held: int = -1;
+#Key_Held: int = -1;
 
 
 
@@ -35,6 +35,13 @@ def get(HZ: int = 1000) -> int:
 	Blocking Input Catcher
 	"""
 	global Key_Held;
+	return Window.getch();
+	# >"Blocking"
+	# >Look inside
+	# >Non-blocking due to `Window.nodelay(True);` in `TUI.init()`
+
+	# The code down below is kept as a proof of how fucking retarded I can be sometimes.
+	# Why do simple things when you can make them hilariously complicated for no god damn reason?
 	while True:
 		CHAR: int = Window.getch();
 		if (CHAR != -1 and Key_Held != CHAR): Key_Held = CHAR; return CHAR;
