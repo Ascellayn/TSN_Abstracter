@@ -66,7 +66,7 @@ def revert() -> None:
 	curses.echo();
 	curses.nocbreak();
 	Window.keypad(False);
-	Window.nodelay(False);
+	#Window.nodelay(False);
 	curses.endwin();
 	curses.reset_shell_mode();
 

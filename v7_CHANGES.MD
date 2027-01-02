@@ -226,6 +226,7 @@
 
 - ### `TUI` Changes
 	- Made `TUI.Input.get()` ACTUALLY blocking by fixing `TUI.init()` (improves performance drastically as it doesn't hammer the CPU anymore as it looks for an input every 1ms)
+		- *The fix is honestly embarrassing. Unsure why but the original implementation basically tried to turn a non-blocking call into a blocking one by doing some `while` loop bullshit. The fix was to not run `Window.nodelay(True);` inside `TUI.init()`. Mind you `nodelay` is `False` by default. This is self-inflicted.*
 	- Removed `TUI.Input.Key_Held` global variable as a consequence.
 	- Certain TUI functions no longer need a `TUI.init()` call and they automatically run `TUI.revert()`
 	- Optimized slightly `TUI.Draw.Base()` by avoid unnecessary variable
